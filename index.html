@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новый год. Новые маршруты</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(ellipse at top,#31534c,#173b38 45%,#0d2427);
+color:#fbfaf5;
+font-family:Georgia,serif;
+}
+.wrap{max-width:920px;margin:auto;padding:28px 20px 45px}
+.top{display:flex;justify-content:space-between;align-items:center;font:12px Arial;color:#c5d5ce;letter-spacing:2px}
+.brand{border:1px solid #78918a;border-radius:30px;padding:9px 13px}
+button{cursor:pointer}
+.sound{background:transparent;color:white;border:1px solid #78918a;border-radius:30px;padding:9px 13px}
+.hero{text-align:center;padding:65px 10px 35px}
+.kicker{font:12px Arial;letter-spacing:4px;text-transform:uppercase;color:#e5bd78}
+h1{font-size:clamp(38px,8vw,72px);font-weight:normal;line-height:1.05;margin:20px 0}
+h1 span{display:block;color:#e5bd78;font-style:italic}
+.lead{max-width:570px;margin:auto;color:#d4e0da;font-size:18px;line-height:1.6}
+.line{width:72px;height:1px;background:#e5bd78;margin:28px auto}
+.prompt{text-align:center;font:12px Arial;letter-spacing:2px;color:#c5d5ce;margin-bottom:20px}
+.routes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:720px;margin:auto}
+.route{min-height:175px;text-align:left;padding:22px;border:1px solid #6f8980;border-radius:14px;background:rgba(233,242,235,.09);color:white;transition:.2s}
+.route:hover{border-color:#e5bd78;transform:translateY(-3px)}
+.num{font:11px Arial;color:#e5bd78;letter-spacing:2px}
+.route h2{font-size:25px;font-weight:normal;margin:16px 0 8px}
+.route p{font:14px/1.5 Arial;color:#c5d5ce;margin:0}
+.arrow{display:block;color:#e5bd78;font:22px Arial;margin-top:15px}
+.message{display:none;max-width:680px;margin:22px auto;padding:28px 25px;border:1px solid #e5bd78;border-radius:14px;background:rgba(7,25,27,.8);text-align:center}
+.message.show{display:block}
+.message .small{font:11px Arial;letter-spacing:3px;color:#e5bd78}
+.message h2{font-size:30px;font-weight:normal}
+.message p{font-size:18px;line-height:1.6;color:#e3eae5}
+.close{margin-top:15px;border:0;background:transparent;color:#e5bd78;text-decoration:underline}
+footer{text-align:center;padding:40px 10px 0;color:#aebfb7;font:12px/1.8 Arial}
+footer a{color:#e5bd78;text-decoration:none}
+@media(max-width:560px){.routes{grid-template-columns:1fr}.hero{padding-top:45px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top">
+<div class="brand">Куда дальше? · Карьерный навигатор</div>
+<button class="sound" id="sound">♫ Включить музыку</button>
+</div>
+
+<section class="hero">
+<div class="kicker">На пороге нового года</div>
+<h1>Новый год.<span>Новые маршруты.</span></h1>
+<p class="lead">Пусть 2027-й станет не просто следующей страницей календаря, а дорогой к тому, что действительно важно.</p>
+<div class="line"></div>
+</section>
+
+<div class="prompt">ВЫБЕРИТЕ СВОЙ МАРШРУТ И ОТКРОЙТЕ ПОЖЕЛАНИЕ</div>
+
+<section class="routes">
+<button class="route" data-id="0">
+<span class="num">МАРШРУТ 01</span>
+<h2>К новым возможностям</h2>
+<p>Для тех, кто готов увидеть больше дорог.</p>
+<span class="arrow">↗</span>
+</button>
+
+<button class="route" data-id="1">
+<span class="num">МАРШРУТ 02</span>
+<h2>К своему месту</h2>
+<p>Для тех, кто ищет дело по душе и по силам.</p>
+<span class="arrow">↗</span>
+</button>
+
+<button class="route" data-id="2">
+<span class="num">МАРШРУТ 03</span>
+<h2>К хорошим людям</h2>
+<p>Для тех, кому важны поддержка и настоящее партнёрство.</p>
+<span class="arrow">↗</span>
+</button>
+
+<button class="route" data-id="3">
+<span class="num">МАРШРУТ 04</span>
+<h2>К смелому началу</h2>
+<p>Для тех, кто давно собирается сделать первый шаг.</p>
+<span class="arrow">↗</span>
+</button>
+</section>
+
+<section class="message" id="message">
+<div class="small">ВАШ МАРШРУТ НА 2027 ГОД</div>
+<h2 id="msg-title"></h2>
+<p id="msg-text"></p>
+<button class="close" id="close">Выбрать другой маршрут</button>
+</section>
+
+<footer>
+Пусть в новом году будет больше ясности, достойных выборов<br>
+и дорог, по которым хочется идти.
+<div style="margin-top:14px;color:#e5bd78">С Новым 2027 годом!</div>
+<div style="margin-top:18px">
+<a href="https://t.me/kudadalsheCN" target="_blank">t.me/kudadalsheCN</a>
+</div>
+</footer>
+</main>
+
+<script>
+const wishes=[
+["К новым возможностям","Пусть перед вами открываются двери, за которыми ждут интересные задачи, достойные предложения и пространство для роста. Желаю вовремя замечать свой шанс — и не бояться выбирать большее."],
+["К своему месту","Пусть работа приносит не только результат, но и чувство, что вы на своём месте. Желаю найти дело, в котором ваши опыт, способности и ценности действительно нужны и востребованы."],
+["К хорошим людям","Пусть рядом будут люди, с которыми можно создавать, договариваться, учиться и поддерживать друг друга. Желаю встреч, после которых становится легче двигаться вперёд."],
+["К смелому началу","Пусть хватит решимости начать то, что давно откладывалось. Не обязательно видеть весь путь — иногда достаточно одного точного шага. Желаю уверенности, сил и удачи на каждом повороте."]
+];
+
+document.querySelectorAll(".route").forEach(button=>{
+button.addEventListener("click",()=>{
+const wish=wishes[Number(button.dataset.id)];
+document.getElementById("msg-title").textContent=wish[0];
+document.getElementById("msg-text").textContent=wish[1];
+const box=document.getElementById("message");
+box.classList.add("show");
+box.scrollIntoView({behavior:"smooth",block:"center"});
+});
+});
+
+document.getElementById("close").onclick=()=>{
+document.getElementById("message").classList.remove("show");
+};
+
+let audio=null,playing=false,timer=null,note=0;
+const melody=[523,659,784,659,587,698,880,698,523,587,659,523];
+
+function playNote(){
+if(!playing)return;
+const osc=audio.createOscillator();
+const gain=audio.createGain();
+osc.type="sine";
+osc.frequency.value=melody[note++%melody.length];
+gain.gain.setValueAtTime(.0001,audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(.04,audio.currentTime+.04);
+gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.42);
+osc.connect(gain);
+gain.connect(audio.destination);
+osc.start();
+osc.stop(audio.currentTime+.44);
+timer=setTimeout(playNote,480);
+}
+
+document.getElementById("sound").onclick=async()=>{
+if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+if(audio.state==="suspended")await audio.resume();
+playing=!playing;
+if(playing){
+document.getElementById("sound").textContent="Ⅱ Выключить музыку";
+playNote();
+}else{
+clearTimeout(timer);
+document.getElementById("sound").textContent="♫ Включить музыку";
+}
+};
+</script>
+</body>
+</html>
